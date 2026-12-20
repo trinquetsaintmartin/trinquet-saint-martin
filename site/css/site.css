@@ -1,0 +1,272 @@
+/* Trinquet Saint Martin — feuille de style du site */
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --vert: #017436;
+  --vert-nuit: #014717;
+  --vert-fresque: #018438;
+  --rouge: #f80307;
+  --rouge-bouton: #c20c18;
+  --ocean: #01aafa;
+  --marine: #0d437b;
+  --mur: #99bbd5;
+  --creme: #f7eee4;
+  --sable: #ebe3d4;
+  --noir: #0c0f0d;
+  --encre: #10241a;
+  --encre-douce: #47584e;
+  --largeur: 1200px;
+  --marge: clamp(20px, 5vw, 56px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+
+body {
+  margin: 0;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--encre);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--marine); }
+a:hover { color: var(--vert); }
+:focus-visible { outline: 3px solid var(--ocean); outline-offset: 3px; border-radius: 4px; }
+
+.contenu { width: 100%; max-width: calc(var(--largeur) + 2 * var(--marge)); margin: 0 auto; padding-inline: var(--marge); }
+
+.evitement { position: absolute; left: -999px; top: 0; background: #fff; color: var(--encre); padding: 12px 16px; z-index: 100; }
+.evitement:focus { left: 8px; top: 8px; }
+
+/* Boutons */
+.bouton {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+  padding: 16px 28px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  transition: transform .15s ease, background-color .15s ease, color .15s ease;
+}
+.bouton:hover { transform: translateY(-2px); }
+.bouton-rouge { background: var(--rouge-bouton); color: #fff; }
+.bouton-rouge:hover { background: #a50a14; color: #fff; }
+.bouton-creme { background: var(--creme); color: var(--vert-nuit); }
+.bouton-creme:hover { background: #fff; color: var(--vert-nuit); }
+.bouton-contour { border-color: var(--creme); color: #fff; }
+.bouton-contour:hover { background: var(--creme); color: var(--vert-nuit); }
+.bouton-vert { background: var(--vert); color: #fff; }
+.bouton-vert:hover { background: var(--vert-nuit); color: #fff; }
+.bouton-marine { background: var(--marine); color: #fff; }
+.bouton-marine:hover { background: #0a3360; color: #fff; }
+
+.lien-fleche { font-weight: 700; text-decoration: none; display: inline-block; padding: 8px 0; }
+.lien-fleche::after { content: " →"; transition: margin .15s ease; }
+.lien-fleche:hover::after { margin-left: 4px; }
+
+/* En-tête */
+.entete { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--sable); }
+.entete .contenu { display: flex; align-items: center; gap: 12px 32px; min-height: 72px; }
+.marque { font-weight: 800; font-size: 18px; letter-spacing: .03em; color: var(--vert); text-decoration: none; white-space: nowrap; }
+.marque:hover { color: var(--vert-nuit); }
+.menu { display: flex; gap: 24px; margin-left: auto; font-size: 15px; font-weight: 600; }
+.menu a { color: var(--encre); text-decoration: none; padding: 10px 0; border-bottom: 2px solid transparent; }
+.menu a:hover, .menu a[aria-current="page"] { color: var(--vert); border-bottom-color: var(--vert); }
+.entete .bouton { padding: 12px 22px; font-size: 15px; }
+
+@media (max-width: 820px) {
+  .entete .contenu { flex-wrap: wrap; padding-block: 10px; }
+  .entete .bouton { margin-left: auto; }
+  .menu { order: 3; width: 100%; margin: 0; gap: 22px; overflow-x: auto; padding-bottom: 2px; }
+  .menu a { white-space: nowrap; }
+  html { scroll-padding-top: 130px; }
+}
+
+/* Accroche */
+.accroche { background: var(--vert); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.accroche-texte { padding: clamp(48px, 8vw, 104px) var(--marge); padding-left: max(var(--marge), calc((100vw - var(--largeur)) / 2)); display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.surtitre { font-size: 14px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--creme); }
+.accroche h1 { font-size: clamp(38px, 5vw, 62px); line-height: 1.05; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+.accroche p.chapo { font-size: clamp(17px, 1.5vw, 20px); color: var(--creme); max-width: 34em; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.accroche-image { display: grid; place-items: center; padding: clamp(32px, 5vw, 64px) var(--marge); padding-right: max(var(--marge), calc((100vw - var(--largeur)) / 2)); }
+.accroche-image img { width: 100%; max-width: 540px; border-radius: 14px; border: 6px solid var(--creme); box-shadow: 0 24px 50px rgba(1, 40, 18, .45); transform: rotate(1.5deg); }
+
+@media (max-width: 820px) {
+  .accroche { grid-template-columns: 1fr; }
+  .accroche-image { padding: 0 var(--marge) 48px; }
+  .accroche-image img { max-width: 420px; }
+}
+
+/* Bandeau de chiffres */
+.reperes { background: var(--creme); }
+.reperes .contenu { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 56px; padding-block: 32px; }
+.repere { flex: 1 1 170px; }
+.repere strong { display: block; font-size: 30px; line-height: 1.15; font-weight: 800; color: var(--vert); }
+.repere span { font-size: 15px; color: var(--encre-douce); }
+
+/* Sections */
+.section { padding-block: clamp(56px, 8vw, 96px); }
+.section-titre { display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px; }
+h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; letter-spacing: -.01em; }
+.section-titre h2 { color: var(--vert); }
+.section-titre p { color: var(--encre-douce); max-width: 40em; }
+
+/* Cartes d'activités */
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.carte { background: #fff; border: 1px solid var(--sable); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, box-shadow .2s ease; }
+.carte:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(16, 36, 26, .1); }
+.carte::before { content: ""; height: 10px; background: var(--filet, var(--vert)); }
+.carte-corps { padding: 28px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1; }
+.carte h3 { font-size: 21px; line-height: 1.25; font-weight: 700; }
+.carte p { font-size: 16px; color: var(--encre-douce); flex-grow: 1; }
+
+/* La cathédrale */
+.cathedrale { background: var(--mur); }
+.cathedrale .contenu { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.cathedrale-texte { display: flex; flex-direction: column; gap: 20px; }
+.cathedrale-photo { width: 100%; border-radius: 12px; box-shadow: 0 18px 40px rgba(13, 67, 123, .28); }
+.dates { list-style: none; display: flex; flex-wrap: wrap; gap: 16px 44px; margin-top: 8px; }
+.dates strong { display: block; font-size: clamp(30px, 3.2vw, 40px); line-height: 1.1; font-weight: 800; color: var(--marine); }
+.dates span { font-size: 14px; font-weight: 600; }
+
+@media (max-width: 820px) {
+  .cathedrale .contenu { grid-template-columns: 1fr; }
+}
+
+/* Boutique */
+.boutique { background: var(--noir); color: var(--creme); }
+.boutique .contenu { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.boutique-texte { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.boutique h2 { color: #fff; }
+.pile { position: relative; width: 100%; max-width: 540px; aspect-ratio: 1 / 1; margin-inline: auto; }
+.pile img { position: absolute; height: auto; max-width: none; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .55)); transition: transform .25s ease; }
+.pile-jogging { width: 29%; left: 3%; top: 15%; transform: rotate(-17deg); }
+.pile-veste { width: 50%; left: 19%; top: 1%; transform: rotate(-7deg); }
+.pile-tee { width: 48%; left: 52%; top: 12%; transform: rotate(11deg); }
+.pile-maillot { width: 50%; left: 21%; top: 37%; transform: rotate(3deg); }
+.pile:hover .pile-jogging { transform: rotate(-21deg) translate(-3%, 0); }
+.pile:hover .pile-veste { transform: rotate(-10deg) translate(-2%, -2%); }
+.pile:hover .pile-tee { transform: rotate(14deg) translate(3%, -1%); }
+.pile:hover .pile-maillot { transform: rotate(1deg) translate(0, 2%); }
+.tricolore { display: flex; width: 144px; height: 8px; }
+.tricolore i { flex: 1; }
+.tricolore i:nth-child(1) { background: var(--vert-fresque); }
+.tricolore i:nth-child(2) { background: var(--creme); }
+.tricolore i:nth-child(3) { background: var(--rouge); }
+
+@media (max-width: 820px) {
+  .boutique .contenu { grid-template-columns: 1fr; }
+  .pile { max-width: 380px; }
+}
+
+/* Fresque et pied de page */
+.fresque { background: var(--marine); padding-top: clamp(32px, 5vw, 56px); }
+.fresque img { width: 100%; }
+.pied { background: var(--marine); color: var(--creme); padding-block: 48px 40px; font-size: 16px; }
+.pied .contenu { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 40px 64px; }
+.pied h2 { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: 0; margin-bottom: 8px; }
+.pied a { color: var(--creme); }
+.pied a:hover { color: #fff; }
+.pied .logo { width: 132px; margin-bottom: 14px; }
+.pied p + p { margin-top: 8px; }
+.pied .mention { font-size: 14px; color: var(--sable); }
+
+/* Page Réserver */
+.offres { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.offre { border-radius: 10px; padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.offre-heure { background: var(--creme); }
+.offre-annee { background: var(--mur); }
+.offre h3 { font-size: 26px; line-height: 1.2; font-weight: 800; }
+.offre .prix { font-size: 56px; line-height: 1; font-weight: 800; color: var(--vert); }
+.offre .prix small { font-size: 18px; font-weight: 600; color: var(--encre-douce); }
+.offre-annee .prix { font-size: 30px; color: var(--marine); }
+.offre ul { list-style: none; display: grid; gap: 10px; flex-grow: 1; }
+.offre li { padding-left: 30px; position: relative; }
+.offre li::before { content: ""; position: absolute; left: 0; top: .42em; width: 16px; height: 9px; border-left: 3px solid var(--vert); border-bottom: 3px solid var(--vert); transform: rotate(-45deg); }
+.offre-annee li::before { border-color: var(--marine); }
+
+.etapes { list-style: none; counter-reset: etape; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.etapes li { counter-increment: etape; border: 1px solid var(--sable); border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.etapes li::before { content: counter(etape); width: 48px; height: 48px; border-radius: 50%; background: var(--vert); color: #fff; font-weight: 800; font-size: 22px; display: grid; place-items: center; }
+.etapes h4 { margin: 0; font-size: 20px; font-weight: 700; }
+.etapes p { font-size: 16px; color: var(--encre-douce); }
+
+.question { background: var(--creme); border-radius: 10px; padding: 28px 32px; margin-top: 48px; font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* Réserver (dans la page) */
+.reserver .offres { margin-bottom: 32px; }
+.reserver .etapes { margin-top: 8px; }
+.sous-titre { font-size: 22px; font-weight: 800; margin: 40px 0 20px; }
+
+/* Tournoi */
+.tournoi { background: var(--vert-nuit); color: #fff; }
+.tournoi .section-titre h2 { color: #fff; }
+.tournoi .section-titre p { color: var(--creme); }
+.tournoi-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 20px; }
+.semaine { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.semaine h3 { font-size: clamp(18px, 2vw, 22px); font-weight: 700; min-width: 13em; text-align: center; }
+.rond { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--creme); background: transparent; color: #fff; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; display: grid; place-items: center; transition: background-color .15s ease, color .15s ease; }
+.rond:hover:not(:disabled) { background: var(--creme); color: var(--vert-nuit); }
+.rond:disabled { opacity: .35; cursor: default; }
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtre { font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 999px; border: 1.5px solid rgba(247, 238, 228, .55); background: transparent; color: var(--creme); cursor: pointer; }
+.filtre:hover { border-color: #fff; color: #fff; }
+.filtre[aria-pressed="true"] { background: var(--creme); border-color: var(--creme); color: var(--vert-nuit); }
+.jours { display: grid; gap: 28px; }
+.jour h4 { margin: 0 0 10px; font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--creme); }
+.jour ul { list-style: none; display: grid; gap: 8px; }
+.partie { background: #fff; color: var(--encre); border-radius: 10px; padding: 14px 20px; display: grid; grid-template-columns: 92px 104px minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px 18px; align-items: center; }
+.partie.passee { opacity: .6; }
+.partie .heure { white-space: nowrap; font-size: 20px; font-weight: 800; color: var(--vert); font-variant-numeric: tabular-nums; }
+.partie .equipe { font-weight: 600; font-size: 16px; }
+.partie .equipe:last-child { text-align: right; }
+.partie .contre { font-size: 13px; font-weight: 700; color: var(--encre-douce); text-transform: uppercase; letter-spacing: .08em; }
+.pastille { justify-self: start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; white-space: nowrap; color: #fff; background: var(--vert); }
+.pastille[data-serie="Série 1"] { background: var(--rouge-bouton); }
+.pastille[data-serie="Série 2"] { background: var(--marine); }
+.pastille[data-serie="Série 3"] { background: var(--ocean); color: var(--encre); }
+.tournoi-vide { background: rgba(255, 255, 255, .08); border: 1.5px dashed rgba(247, 238, 228, .45); border-radius: 10px; padding: 28px; color: var(--creme); }
+.tournoi-maj { margin-top: 24px; font-size: 14px; color: var(--sable); }
+
+@media (max-width: 720px) {
+  .semaine { width: 100%; justify-content: space-between; }
+  .semaine h3 { min-width: 0; font-size: 17px; }
+  .partie { grid-template-columns: auto 1fr; padding: 14px 16px; }
+  .partie .pastille { justify-self: end; }
+  .partie .equipe, .partie .contre { grid-column: 1 / -1; }
+  .partie .equipe:last-child { text-align: left; }
+  .partie .contre { font-size: 12px; }
+}
+
+/* Actualités */
+.actus { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.actu { background: var(--creme); border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.actu time { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--rouge-bouton); }
+.actu h3 { font-size: 21px; line-height: 1.25; font-weight: 700; }
+.actu p { font-size: 16px; color: var(--encre-douce); }
+
+/* Histoire et association */
+.asso { margin-top: 12px; padding: 22px 24px; border-radius: 10px; background: rgba(255, 255, 255, .55); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.asso h3 { font-size: 19px; font-weight: 800; }
+.asso p { font-size: 16px; }

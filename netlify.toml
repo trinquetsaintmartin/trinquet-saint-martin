@@ -1,0 +1,13 @@
+# Netlify publie le dossier « site » tel quel, sans étape de construction.
+[build]
+  publish = "site"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
