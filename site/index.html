@@ -84,7 +84,7 @@
           <li>Quatre joueurs minimum par créneau</li>
           <li>Tarif réduit pour les parties en plus</li>
         </ul>
-        <a class="bouton bouton-marine" href="mailto:gureetxeastmartin@gmail.com?subject=Adh%C3%A9sion%20et%20cr%C3%A9neau%20%C3%A0%20l%27ann%C3%A9e">Demander à adhérer</a>
+        <a class="bouton bouton-marine" href="#adhesion">Demander à adhérer</a>
       </article>
     </div>
     <h3 class="sous-titre">Votre première réservation</h3>
@@ -146,9 +146,57 @@
       <div class="asso">
         <h3>L'association Gure Etxea</h3>
         <p>«&nbsp;Notre maison&nbsp;» en basque. L'association gère le trinquet depuis 2021&nbsp;: locations, créneaux des adhérents, tournois et buvette.</p>
-        <a class="lien-fleche" href="mailto:gureetxeastmartin@gmail.com?subject=Adh%C3%A9rer%20%C3%A0%20Gure%20Etxea">Rejoindre l'association</a>
+        <a class="lien-fleche" href="#adhesion">Demander à adhérer</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section adhesion" id="adhesion">
+  <div class="contenu">
+    <div class="adhesion-intro">
+      <h2>Demande d'adhésion</h2>
+      <p>Les adhésions sont établies chaque année, au cas par cas, selon le créneau et le nombre de joueurs. Remplissez ce formulaire&nbsp;: l'association vous recontacte pour en fixer les conditions.</p>
+      <p class="adhesion-note">Pour un créneau à l'année, il faut au moins quatre joueurs.</p>
+    </div>
+    <form class="formulaire" name="adhesion" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="champ-robot">
+      <input type="hidden" name="form-name" value="adhesion">
+      <input type="hidden" name="subject" value="Demande d'adhésion au trinquet">
+      <p class="cache" aria-hidden="true"><label>Ne pas remplir <input name="champ-robot" tabindex="-1" autocomplete="off"></label></p>
+      <div class="champ"><label for="f-prenom">Prénom <span class="requis" aria-hidden="true">*</span></label><input id="f-prenom" name="prenom" type="text" autocomplete="given-name" required></div>
+      <div class="champ"><label for="f-nom">Nom <span class="requis" aria-hidden="true">*</span></label><input id="f-nom" name="nom" type="text" autocomplete="family-name" required></div>
+      <div class="champ"><label for="f-email">E-mail <span class="requis" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="champ"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel"></div>
+      <fieldset class="champ large">
+        <legend>Votre demande <span class="requis" aria-hidden="true">*</span></legend>
+        <div class="choix">
+          <label><input type="radio" name="demande" value="Un créneau à l'année" required checked> Un créneau à l'année</label>
+          <label><input type="radio" name="demande" value="Adhérer sans créneau fixe"> Adhérer sans créneau fixe</label>
+        </div>
+      </fieldset>
+      <div class="champ"><label for="f-specialite">Spécialité</label>
+        <select id="f-specialite" name="specialite">
+          <option value="">Choisir</option>
+          <option>Paleta gomme pleine</option>
+          <option>Paleta gomme creuse</option>
+          <option>Paleta cuir</option>
+          <option>Main nue</option>
+          <option>Baline</option>
+          <option>Xare</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="champ"><label for="f-joueurs">Nombre de joueurs</label>
+        <select id="f-joueurs" name="joueurs">
+          <option value="">Choisir</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option><option>5 ou plus</option>
+        </select>
+      </div>
+      <div class="champ large"><label for="f-horaires">Jours et horaires souhaités</label><input id="f-horaires" name="horaires" type="text" placeholder="Par exemple : le mardi soir, après 19 h"></div>
+      <div class="champ large"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="4"></textarea></div>
+      <label class="accord large"><input type="checkbox" name="accord" value="oui" required><span>J'accepte que l'association Gure Etxea utilise ces informations pour traiter ma demande. <span class="requis" aria-hidden="true">*</span></span></label>
+      <div class="large envoi"><button class="bouton bouton-vert" type="submit">Envoyer la demande</button><p class="mention-requis"><span class="requis">*</span> champ obligatoire</p></div>
+    </form>
   </div>
 </section>
 

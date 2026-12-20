@@ -270,3 +270,39 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; l
 .asso { margin-top: 12px; padding: 22px 24px; border-radius: 10px; background: rgba(255, 255, 255, .55); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .asso h3 { font-size: 19px; font-weight: 800; }
 .asso p { font-size: 16px; }
+
+/* Demande d'adhésion */
+.adhesion .contenu { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+.adhesion-intro { display: flex; flex-direction: column; gap: 18px; }
+.adhesion-intro h2 { color: var(--vert); }
+.adhesion-intro p { color: var(--encre-douce); }
+.adhesion-note { background: var(--creme); border-radius: 10px; padding: 16px 20px; font-weight: 600; color: var(--encre) !important; }
+.formulaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; background: #fff; border: 1px solid var(--sable); border-radius: 12px; padding: clamp(24px, 4vw, 40px); }
+.formulaire .large { grid-column: 1 / -1; }
+.champ { display: flex; flex-direction: column; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.champ label, .champ legend { font-size: 15px; font-weight: 600; padding: 0; }
+.formulaire input[type="text"], .formulaire input[type="email"], .formulaire input[type="tel"], .formulaire select, .formulaire textarea {
+  font: inherit; font-size: 16px; color: var(--encre); background: #fff; border: 1.5px solid #cfc6b6; border-radius: 6px; padding: 12px 14px; width: 100%;
+}
+.formulaire textarea { resize: vertical; min-height: 110px; }
+.formulaire input:focus, .formulaire select:focus, .formulaire textarea:focus { outline: none; border-color: var(--vert); box-shadow: 0 0 0 3px rgba(1, 116, 54, .18); }
+.choix { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 4px; }
+.choix label, .accord { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; font-size: 16px; cursor: pointer; }
+.choix input, .accord input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--vert); flex: 0 0 auto; }
+.accord { font-size: 15px; color: var(--encre-douce); }
+.requis { color: var(--rouge-bouton); }
+.envoi { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.mention-requis { font-size: 14px; color: var(--encre-douce); }
+.cache { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.bouton[type="submit"] { cursor: pointer; font-family: inherit; }
+
+@media (max-width: 820px) {
+  .adhesion .contenu { grid-template-columns: 1fr; }
+  .formulaire { grid-template-columns: 1fr; }
+}
+
+/* Page de remerciement */
+.merci { min-height: 60vh; display: grid; place-items: center; text-align: center; padding-block: 80px; }
+.merci .contenu { display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 640px; }
+.merci h1 { font-size: clamp(32px, 4vw, 44px); font-weight: 800; color: var(--vert); line-height: 1.1; }
+.merci p { color: var(--encre-douce); }
