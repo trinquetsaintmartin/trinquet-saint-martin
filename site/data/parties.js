@@ -1,6 +1,6 @@
 window.TOURNOI = {
  "tournoi": "Tournoi de baline 2026",
- "maj": "2026-12-20T22:49",
+ "maj": "2026-12-20T23:00",
  "parties": [
   {
    "date": "2026-09-19",

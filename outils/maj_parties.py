@@ -7,6 +7,7 @@ Lit l'onglet PLANNING (grille jours x semaines) et l'onglet EQUIPES
 """
 import sys, re, json, datetime, pathlib
 import openpyxl
+from zoneinfo import ZoneInfo
 
 JOURS = ["samedi", "dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi"]
 SERIES = [("ABC", "Hors série"), ("DEFG", "Série 1"), ("HIJKLM", "Série 2"), ("NOP", "Série 3")]
@@ -95,7 +96,7 @@ def main():
     liste = parties(wb, equipes(wb))
     donnees = {
         "tournoi": "Tournoi de baline 2026",
-        "maj": datetime.datetime.now().strftime("%Y-%m-%dT%H:%M"),
+        "maj": datetime.datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%dT%H:%M"),
         "parties": liste,
     }
     cible = pathlib.Path(__file__).resolve().parent.parent / "site" / "data" / "parties.js"
