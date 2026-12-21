@@ -349,3 +349,24 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; l
 .ecole h3 { font-size: 21px; line-height: 1.25; font-weight: 800; }
 .ecole p:not(.ecole-etiquette) { color: var(--encre-douce); font-size: 16px; }
 .ecole .lien-fleche { color: var(--vert); }
+
+/* Page école de pelote */
+.accroche-ecole { background: var(--vert); color: #fff; padding-block: clamp(48px, 7vw, 88px); }
+.accroche-ecole .contenu { display: flex; flex-direction: column; gap: 18px; }
+.accroche-ecole h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; font-weight: 800; max-width: 16em; }
+.accroche-ecole .chapo { font-size: clamp(17px, 1.5vw, 20px); color: var(--creme); max-width: 38em; }
+.sans-engagement { align-self: flex-start; background: var(--creme); color: var(--vert-nuit); font-weight: 700; border-radius: 999px; padding: 8px 18px; }
+.formulaire-ecole { max-width: 880px; margin-inline: auto; }
+.formulaire-ecole h2 { font-size: 22px; color: var(--vert); margin-top: 8px; }
+.enfant { border: 1px solid var(--sable); border-radius: 10px; padding: 18px 20px 20px; margin: 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr); gap: 14px 20px; }
+.enfant legend { font-size: 15px; font-weight: 800; padding: 0 6px; }
+.facultatif { font-weight: 500; color: var(--encre-douce); }
+.ecole .bouton { margin-top: 6px; }
+@media (max-width: 720px) {
+  .enfant { grid-template-columns: 1fr; }
+}
+
+.responsable { font-size: 16px; color: var(--encre) !important; }
+.responsable strong { font-weight: 700; }
+.responsable-ecole { color: var(--creme); font-size: 17px; }
+.responsable-ecole strong { color: #fff; }

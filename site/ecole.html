@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>École de pelote : préinscription des enfants | Trinquet Saint Martin</title>
+<meta name="description" content="Préinscription sans engagement à la future école de pelote du Trinquet Saint Martin, à Biarritz : des cours d'une heure et demie pour les jeunes.">
+<meta property="og:title" content="École de pelote du Trinquet Saint Martin">
+<meta property="og:description" content="Préinscrivez votre enfant, sans engagement.">
+<meta property="og:image" content="img/facade.jpg">
+<meta name="theme-color" content="#017436">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="evitement" href="#principal">Aller au contenu</a>
+<header class="entete">
+  <div class="contenu">
+    <a class="marque" href="/" aria-label="Trinquet Saint Martin, accueil"><img src="img/logo-entete.png" alt="" width="52" height="52"><span class="marque-nom">TRINQUET SAINT MARTIN</span></a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="/#reserver">Jouer</a>
+      <a href="/#tournoi">Tournoi</a>
+      <a href="/#actualites">Actualités</a>
+      <a href="/#histoire">Le trinquet</a>
+      <a href="/#club">Le club</a>
+      <a href="/#boutique">Boutique</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="bouton bouton-rouge" href="https://app.giltza.fr/planning/public?placeId=380" target="_blank" rel="noopener">Réserver</a>
+  </div>
+</header>
+
+<main id="principal">
+
+<section class="accroche-ecole">
+  <div class="contenu">
+    <p class="surtitre">Saint-Martin Pilota · en projet</p>
+    <h1>Une école de pelote pour les jeunes</h1>
+    <p class="chapo">Le club étudie l'ouverture d'une école de pelote au trinquet&nbsp;: des cours d'une heure et demie, à des horaires fixés dans l'année. Pour savoir s'il y a assez d'enfants intéressés, nous ouvrons une préinscription.</p>
+    <p class="responsable-ecole">Responsable de l'école de pelote&nbsp;: <strong>Laurent Paul</strong></p>
+    <p class="sans-engagement">Sans engagement, ni pour vous ni pour l'association.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="contenu">
+    <form class="formulaire formulaire-ecole" name="ecole-pelote" method="POST" action="/merci-ecole.html" data-netlify="true" netlify-honeypot="champ-robot">
+      <input type="hidden" name="form-name" value="ecole-pelote">
+      <input type="hidden" name="subject" value="Préinscription à l'école de pelote">
+      <p class="cache" aria-hidden="true"><label>Ne pas remplir <input name="champ-robot" tabindex="-1" autocomplete="off"></label></p>
+      <h2 class="large">Le parent</h2>
+      <div class="champ"><label for="p-nom">Prénom et nom <span class="requis" aria-hidden="true">*</span></label><input id="p-nom" name="parent_nom" type="text" autocomplete="name" required></div>
+      <div class="champ"><label for="p-email">E-mail <span class="requis" aria-hidden="true">*</span></label><input id="p-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="champ"><label for="p-tel">Téléphone</label><input id="p-tel" name="telephone" type="tel" autocomplete="tel"></div>
+      <fieldset class="champ">
+        <legend>Adhérent de Gure Etxea&nbsp;? <span class="requis" aria-hidden="true">*</span></legend>
+        <div class="choix">
+          <label><input type="radio" name="adherent" value="Oui" required> Oui</label>
+          <label><input type="radio" name="adherent" value="Non"> Non</label>
+        </div>
+      </fieldset>
+      <h2 class="large">Les enfants</h2>
+      <fieldset class="enfant large">
+        <legend>Enfant 1</legend>
+        <div class="champ"><label for="e1-prenom">Prénom <span class="requis" aria-hidden="true">*</span></label><input id="e1-prenom" name="enfant1_prenom" type="text" required></div>
+        <div class="champ"><label for="e1-age">Âge <span class="requis" aria-hidden="true">*</span></label><select id="e1-age" name="enfant1_age" required><option value="">Choisir</option><option>4 ans</option><option>5 ans</option><option>6 ans</option><option>7 ans</option><option>8 ans</option><option>9 ans</option><option>10 ans</option><option>11 ans</option><option>12 ans</option><option>13 ans</option><option>14 ans</option><option>15 ans</option><option>16 ans</option><option>17 ans</option></select></div>
+        <div class="champ"><label for="e1-niveau">Déjà joué à la pelote&nbsp;?</label><select id="e1-niveau" name="enfant1_niveau"><option value="">Choisir</option><option>Jamais</option><option>Un peu, pour le plaisir</option><option>Oui, en club</option></select></div>
+      </fieldset>
+      <fieldset class="enfant large">
+        <legend>Enfant 2 <span class="facultatif">(facultatif)</span></legend>
+        <div class="champ"><label for="e2-prenom">Prénom</label><input id="e2-prenom" name="enfant2_prenom" type="text"></div>
+        <div class="champ"><label for="e2-age">Âge</label><select id="e2-age" name="enfant2_age"><option value="">Choisir</option><option>4 ans</option><option>5 ans</option><option>6 ans</option><option>7 ans</option><option>8 ans</option><option>9 ans</option><option>10 ans</option><option>11 ans</option><option>12 ans</option><option>13 ans</option><option>14 ans</option><option>15 ans</option><option>16 ans</option><option>17 ans</option></select></div>
+        <div class="champ"><label for="e2-niveau">Déjà joué à la pelote&nbsp;?</label><select id="e2-niveau" name="enfant2_niveau"><option value="">Choisir</option><option>Jamais</option><option>Un peu, pour le plaisir</option><option>Oui, en club</option></select></div>
+      </fieldset>
+      <fieldset class="enfant large">
+        <legend>Enfant 3 <span class="facultatif">(facultatif)</span></legend>
+        <div class="champ"><label for="e3-prenom">Prénom</label><input id="e3-prenom" name="enfant3_prenom" type="text"></div>
+        <div class="champ"><label for="e3-age">Âge</label><select id="e3-age" name="enfant3_age"><option value="">Choisir</option><option>4 ans</option><option>5 ans</option><option>6 ans</option><option>7 ans</option><option>8 ans</option><option>9 ans</option><option>10 ans</option><option>11 ans</option><option>12 ans</option><option>13 ans</option><option>14 ans</option><option>15 ans</option><option>16 ans</option><option>17 ans</option></select></div>
+        <div class="champ"><label for="e3-niveau">Déjà joué à la pelote&nbsp;?</label><select id="e3-niveau" name="enfant3_niveau"><option value="">Choisir</option><option>Jamais</option><option>Un peu, pour le plaisir</option><option>Oui, en club</option></select></div>
+      </fieldset>
+      <fieldset class="champ large">
+        <legend>Moments qui vous conviendraient</legend>
+        <div class="choix">
+          <label><input type="checkbox" name="moments[]" value="Mercredi après-midi"> Mercredi après-midi</label>
+          <label><input type="checkbox" name="moments[]" value="Samedi matin"> Samedi matin</label>
+          <label><input type="checkbox" name="moments[]" value="Samedi après-midi"> Samedi après-midi</label>
+          <label><input type="checkbox" name="moments[]" value="En semaine après l'école"> En semaine après l'école</label>
+        </div>
+      </fieldset>
+      <div class="champ large"><label for="p-message">Une question, une remarque&nbsp;?</label><textarea id="p-message" name="message" rows="3"></textarea></div>
+      <label class="accord large"><input type="checkbox" name="accord" value="oui" required><span>J'accepte que l'association Gure Etxea utilise ces informations pour me recontacter au sujet de l'école de pelote. Cette préinscription ne m'engage pas. <span class="requis" aria-hidden="true">*</span></span></label>
+      <div class="large envoi"><button class="bouton bouton-vert" type="submit">Préinscrire</button><p class="mention-requis"><span class="requis">*</span> champ obligatoire</p></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<div class="fresque">
+  <div class="contenu">
+    <img src="img/fresque.svg" alt="Fresque : le trinquet, la buvette, une partie de mus, la vague et la côte de Biarritz" width="2000" height="441" loading="lazy">
+  </div>
+</div>
+
+<footer class="pied" id="contact">
+  <div class="contenu">
+    <div>
+      <img class="logo" src="img/logo-pied.png" alt="Logo du Trinquet Saint Martin, Biarritz" width="140" height="140" loading="lazy">
+      <p class="mention">Géré par l'association Gure Etxea</p>
+    </div>
+    <div>
+      <h2>Nous trouver</h2>
+      <p>23 avenue Pasteur<br>64200 Biarritz</p>
+      <p>Ouvert toute l'année, 7&nbsp;jours sur&nbsp;7, de 7&nbsp;h à 23&nbsp;h</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Trinquet+Saint+Martin+23+avenue+Pasteur+64200+Biarritz" target="_blank" rel="noopener">Voir l'itinéraire</a></p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <p><a href="mailto:gureetxeastmartin@gmail.com">gureetxeastmartin@gmail.com</a></p>
+      <p><a href="https://app.giltza.fr/planning/public?placeId=380" target="_blank" rel="noopener">Réserver un créneau sur Giltza</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

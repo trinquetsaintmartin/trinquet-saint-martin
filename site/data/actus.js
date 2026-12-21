@@ -3,6 +3,11 @@
 // Le site affiche les trois plus récentes.
 window.ACTUS = [
   {
+    date: "2026-12-21",
+    titre: "École de pelote : préinscriptions ouvertes",
+    texte: "Le club étudie l'ouverture d'une école de pelote pour les jeunes, avec des cours d'une heure et demie. Préinscrivez vos enfants sans engagement, depuis la section du club."
+  },
+  {
     date: "2026-12-20",
     titre: "Tournoi de baline : les phases finales se jouent",
     texte: "Les phases finales du tournoi de baline 2026 ont commencé le 9 novembre. Le calendrier des parties de la semaine est en ligne sur cette page."
