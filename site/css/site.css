@@ -122,8 +122,8 @@ a:hover { color: var(--vert); }
 .repere span { font-size: 15px; color: var(--encre-douce); }
 
 /* Sections */
-.section { padding-block: clamp(56px, 8vw, 96px); }
-.section-titre { display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px; }
+.section { padding-block: clamp(40px, 5.5vw, 68px); }
+.section-titre { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
 h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; letter-spacing: -.01em; }
 .section-titre h2 { color: var(--vert); }
 .section-titre p { color: var(--encre-douce); max-width: 40em; }
@@ -139,15 +139,15 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; l
 
 /* La cathédrale */
 .cathedrale { background: var(--mur); }
-.cathedrale .contenu { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
-.cathedrale-texte { display: flex; flex-direction: column; gap: 20px; }
-.cathedrale-photo { width: 100%; border-radius: 12px; box-shadow: 0 18px 40px rgba(13, 67, 123, .28); }
+.cathedrale-haut { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.cathedrale-texte { display: flex; flex-direction: column; gap: 16px; }
+.cathedrale-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; box-shadow: 0 18px 40px rgba(13, 67, 123, .28); }
 .dates { list-style: none; display: flex; flex-wrap: wrap; gap: 16px 44px; margin-top: 8px; }
 .dates strong { display: block; font-size: clamp(30px, 3.2vw, 40px); line-height: 1.1; font-weight: 800; color: var(--marine); }
 .dates span { font-size: 14px; font-weight: 600; }
 
 @media (max-width: 820px) {
-  .cathedrale .contenu { grid-template-columns: 1fr; }
+  .cathedrale-haut { grid-template-columns: 1fr; }
 }
 
 /* Boutique */
@@ -262,13 +262,15 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; l
 
 /* Actualités */
 .actus { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.actu { background: var(--creme); border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.actu { background: var(--creme); color: var(--encre); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
 .actu time { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--rouge-bouton); }
-.actu h3 { font-size: 21px; line-height: 1.25; font-weight: 700; }
+.actu h3 { font-size: 21px; line-height: 1.25; font-weight: 700; color: var(--encre); }
 .actu p { font-size: 16px; color: var(--encre-douce); }
 
 /* Histoire et association */
-.asso { margin-top: 12px; padding: 22px 24px; border-radius: 10px; background: rgba(255, 255, 255, .55); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.asso { margin-top: clamp(28px, 4vw, 44px); padding: 24px 28px; border-radius: 12px; background: rgba(255, 255, 255, .6); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px 40px; align-items: center; }
+.asso-texte { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.asso-bureau { display: flex; flex-direction: column; gap: 12px; }
 .asso h3 { font-size: 19px; font-weight: 800; }
 .asso p { font-size: 16px; }
 
@@ -320,21 +322,21 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; l
 
 /* Le club */
 .club { background: var(--creme); }
-.club .contenu { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
-.club-texte { display: flex; flex-direction: column; gap: 20px; }
+.club-haut { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.club-texte { display: flex; flex-direction: column; gap: 14px; }
 .club-texte h2 { color: var(--vert); }
 .club-texte sup { font-size: .7em; line-height: 0; }
 .surtitre-sombre { font-size: 14px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--rouge-bouton); }
-.finale { align-self: flex-start; display: flex; flex-direction: column; gap: 4px; background: var(--vert-nuit); color: #fff; border-radius: 10px; padding: 20px 28px; border-left: 8px solid var(--rouge); }
+.finale { justify-self: stretch; display: flex; flex-direction: column; gap: 4px; background: var(--vert-nuit); color: #fff; border-radius: 10px; padding: 20px 28px; border-left: 8px solid var(--rouge); }
 .finale-etiquette { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--creme); }
 .finale-titre { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.15; font-weight: 800; }
-.licence { background: #fff; border-radius: 12px; padding: clamp(28px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px; align-items: flex-start; box-shadow: 0 14px 30px rgba(16, 36, 26, .08); }
-.licence h3 { font-size: 24px; line-height: 1.2; font-weight: 800; }
+.licence { background: #fff; border-radius: 12px; padding: clamp(24px, 3vw, 32px); display: flex; flex-direction: column; gap: 16px; align-items: flex-start; box-shadow: 0 14px 30px rgba(16, 36, 26, .08); }
+.licence h3 { font-size: 21px; line-height: 1.2; font-weight: 800; }
 .licence p { color: var(--encre-douce); }
 .licence-note { font-size: 14px; }
 
 @media (max-width: 820px) {
-  .club .contenu { grid-template-columns: 1fr; }
+  .club-haut, .club-cartes { grid-template-columns: 1fr; }
 }
 
 /* Offre réception */
@@ -343,7 +345,7 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; l
 .offres { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 
 /* École de pelote */
-.club-cartes { display: flex; flex-direction: column; gap: 20px; }
+.club-cartes { margin-top: clamp(28px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
 .ecole { background: transparent; border: 2px dashed rgba(1, 116, 54, .45); border-radius: 12px; padding: clamp(24px, 3.5vw, 32px); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .ecole-etiquette { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--vert); border-radius: 999px; padding: 4px 10px; }
 .ecole h3 { font-size: 21px; line-height: 1.25; font-weight: 800; }
@@ -373,8 +375,8 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; l
 
 /* Bureau de Gure Etxea */
 .bureau-titre { font-size: 13px !important; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--marine); margin-top: 4px; }
-.bureau { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px 18px; width: 100%; }
-.bureau li { display: flex; align-items: center; gap: 12px; }
+.bureau { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 12px; width: 100%; }
+.bureau li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
 .avatar { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 800; letter-spacing: .02em; color: #fff; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(13, 67, 123, .18); overflow: hidden; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .avatar-vert { background: var(--vert); }
@@ -406,13 +408,10 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; l
 .note-bar strong { color: var(--encre); }
 
 /* Planning de la semaine (relevé Giltza du vendredi midi) */
-.planning { margin-top: 48px; }
+.planning { margin-bottom: 8px; }
 .planning[hidden] { display: none; }
-.planning-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 16px; }
-.planning-tete .sous-titre { margin: 0; }
-.planning-periode { margin: 0; color: var(--encre-douce); }
-.planning-fenetre { display: block; text-decoration: none; color: inherit; border: 1px solid var(--sable); border-radius: 12px; background: #fff; overflow: hidden; transition: box-shadow .2s, border-color .2s; }
-.planning-fenetre:hover, .planning-fenetre:focus-visible { border-color: var(--marine); box-shadow: 0 6px 24px rgba(13, 67, 123, .12); }
+.planning-periode { margin: -8px 0 6px; font-size: 16px; font-weight: 600; color: var(--creme); }
+.planning-fenetre { border-radius: 12px; background: #fff; color: var(--encre); overflow: hidden; }
 .planning-grille { --h: 30px; display: grid; grid-template-columns: 44px repeat(7, minmax(0, 1fr)); }
 .pg-coin, .pg-jour { height: 48px; border-bottom: 1px solid var(--sable); }
 .pg-jour { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; border-left: 1px solid var(--sable); }
@@ -427,17 +426,39 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; l
 .pg-bloc { position: absolute; left: 3px; right: 3px; border-radius: 5px; font-size: 11px; font-weight: 600; line-height: 1.2; padding: 3px 5px; overflow: hidden; }
 .pg-annee, .pl-annee { background: var(--marine); color: #fff; }
 .pg-reserve, .pl-reserve { background: var(--ocean); color: var(--encre); }
+.pg-tournoi, .pl-tournoi { background: var(--vert); color: #fff; }
+.pg-tournoi { z-index: 2; box-shadow: 0 0 0 1.5px #fff; }
 .planning-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 14px; }
-.planning-legende { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--encre-douce); }
+.planning-legende { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--creme); }
 .planning-legende li { display: flex; align-items: center; gap: 8px; }
 .pl-pastille { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
 .pl-libre { background: #fff; border: 1px solid var(--mur); }
-.planning-pied .lien-fleche { color: var(--marine); }
-.planning-maj { margin: 8px 0 0; font-size: 13px; color: var(--encre-douce); }
+.planning-maj { margin: 12px 0 0; font-size: 14px; color: var(--sable); }
+.tournoi-titre { color: #fff; margin-top: 64px; }
+.tournoi-titre.premier { margin-top: 0; }
+.planning-intro { margin: -6px 0 16px; font-size: 15px; color: var(--creme); }
+.actu.a-venir { background: #fff; box-shadow: inset 4px 0 0 var(--vert); }
+.actu.a-venir time { color: var(--vert); }
 @media (max-width: 640px) {
   .planning-grille { --h: 24px; grid-template-columns: 30px repeat(7, minmax(0, 1fr)); }
   .pg-jour b { font-size: 11px; }
   .pg-jour span { font-size: 11px; }
   .pg-heures span { right: 3px; font-size: 10px; }
   .pg-bloc { left: 1px; right: 1px; border-radius: 3px; padding: 0; font-size: 0; }
+}
+
+/* Bandeaux horizontaux : association et cartes du club */
+@media (max-width: 960px) {
+  .asso { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .club-cartes { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .bureau { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .bureau li { flex-direction: row; text-align: left; }
+}
+@media (max-width: 640px) {
+  .actus { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-inline: calc(var(--marge) * -1); padding-inline: var(--marge); scroll-padding-inline: var(--marge); }
+  .actu { scroll-snap-align: start; }
 }

@@ -1,6 +1,8 @@
-// Actualités du club. Pour en ajouter une : copier un bloc { ... }, le coller
+// Nouvelles et rendez-vous du club. Pour en ajouter un : copier un bloc { ... }, le coller
 // en haut de la liste et changer la date (AAAA-MM-JJ), le titre et le texte.
-// Le site affiche les trois plus récentes.
+// Pour un rendez-vous à venir (finale, soirée, assemblée...), mettre la date de l'événement :
+// il s'affiche en premier avec la mention « À venir » jusqu'au jour J.
+// Le site affiche trois blocs : les rendez-vous à venir d'abord, puis les nouvelles les plus récentes.
 window.ACTUS = [
   {
     date: "2026-12-21",

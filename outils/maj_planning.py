@@ -3,7 +3,9 @@
 
 Entrée : un fichier texte avec une ligne par réservation Giltza, au format
     2026-12-21T16:30:00Z|2026-12-21T18:00:00Z|true
-(début UTC | fin UTC | réservation récurrente). Les lignes qui ne suivent pas ce
+(début | fin | réservation récurrente).
+Attention : malgré le « Z », Giltza donne l'heure LOCALE de Paris (vérifié le 21/12/2026 :
+le planning public affiche à 16 h 30 la réservation notée 16:30:00Z). Le script ne convertit donc rien. Les lignes qui ne suivent pas ce
 format sont ignorées. Les données viennent de l'API publique de Giltza :
     https://app.giltza.fr/services/giltza-api/api/public/places/380/events?eventType=RESERVATION&startDate=AAAA-MM-JJ&endDate=AAAA-MM-JJ
 Une réservation récurrente est un créneau à l'année ; les autres sont des réservations ponctuelles.
@@ -29,8 +31,9 @@ LIGNE = re.compile(r"^\s*(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z)\s*\|\s*(\d{
 SORTIE = Path(__file__).resolve().parent.parent / "site" / "data" / "planning.js"
 
 
-def lire_utc(txt):
-    return datetime.fromisoformat(txt.replace("Z", "+00:00")).astimezone(PARIS)
+def lire_heure(txt):
+    """Heure de Paris, telle que Giltza l'affiche (le « Z » final est ignoré)."""
+    return datetime.fromisoformat(txt.rstrip("Z")).replace(tzinfo=PARIS)
 
 
 def prochain_samedi(aujourdhui):
@@ -56,7 +59,7 @@ def main():
         if not m:
             ignorees += bool(brute.strip())
             continue
-        debut, fin = lire_utc(m.group(1)), lire_utc(m.group(2))
+        debut, fin = lire_heure(m.group(1)), lire_heure(m.group(2))
         if fin <= debut:
             sys.exit(f"Fin avant le début : {brute}")
         if not (samedi <= debut.date() <= vendredi):

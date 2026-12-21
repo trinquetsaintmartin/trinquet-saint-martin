@@ -24,7 +24,7 @@
     var aujourdhui = new Date();
     var premier = samediDe(date(T.parties[0].date));
     var dernier = samediDe(date(T.parties[T.parties.length - 1].date));
-    var semaine = samediDe(aujourdhui);
+    var semaine = (window.PLANNING && window.PLANNING.du) ? date(window.PLANNING.du) : samediDe(aujourdhui);
     if (semaine < premier) semaine = premier;
     if (semaine > dernier) semaine = dernier;
     var serie = "";
@@ -84,10 +84,14 @@
   var actus = document.getElementById("actus");
   if (actus && window.ACTUS && window.ACTUS.length) {
     actus.textContent = "";
-    window.ACTUS.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 3).forEach(function (a) {
-      var d = date(a.date);
-      var art = el("article", "actu");
-      var t = el("time", null, jourMois(d) + " " + d.getFullYear());
+    // Les rendez-vous à venir d'abord (le plus proche en premier), puis les nouvelles les plus récentes.
+    var auj = iso(new Date());
+    var aVenir = window.ACTUS.filter(function (a) { return a.date > auj; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var passees = window.ACTUS.filter(function (a) { return a.date <= auj; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    aVenir.concat(passees).slice(0, 3).forEach(function (a) {
+      var d = date(a.date), futur = a.date > auj;
+      var art = el("article", "actu" + (futur ? " a-venir" : ""));
+      var t = el("time", null, (futur ? "À venir · " + JOURS[d.getDay()] + " " : "") + jourMois(d) + " " + d.getFullYear());
       t.setAttribute("datetime", a.date);
       art.appendChild(t);
       art.appendChild(el("h3", null, a.titre));
@@ -95,16 +99,34 @@
       actus.appendChild(art);
     });
   }
-  /* ---------- Planning de la semaine (relevé Giltza) ---------- */
+  /* ---------- Planning de la semaine (relevé Giltza + tournoi) ---------- */
   var P = window.PLANNING;
-  var blocP = document.getElementById("planning");
+  var blocP = document.getElementById("planning-bloc");
   if (blocP && P && P.du && P.creneaux) {
     var JOURS_COURTS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
     var H0 = 7, H1 = 23;
     var grille = document.getElementById("planning-grille");
-    var du = date(P.du);
+    var du = date(P.du), au = date(P.au);
     function minutes(hhmm) { var p = hhmm.split(":"); return +p[0] * 60 + +p[1]; }
-    function heureTexte(hhmm) { var p = hhmm.split(":"); return +p[0] + " h" + (p[1] !== "00" ? " " + p[1] : ""); }
+    function hhmm(min) { return ("0" + Math.floor(min / 60)).slice(-2) + ":" + ("0" + min % 60).slice(-2); }
+    function heureTexte(t) { var p = t.split(":"); return +p[0] + " h" + (p[1] !== "00" ? " " + p[1] : ""); }
+    var COURT = { "Hors série": "HS", "Série 1": "S1", "Série 2": "S2", "Série 3": "S3" };
+
+    // Créneaux Giltza, puis parties du tournoi : une réservation ponctuelle qui commence
+    // à l'heure d'une partie (à 15 min près) devient la partie ; sinon la partie dure 1 h.
+    var blocs = P.creneaux.map(function (c) { return { date: c.date, debut: c.debut, fin: c.fin, type: c.annee ? "annee" : "reserve" }; });
+    var parties = (T && T.parties) ? T.parties.filter(function (p) { return p.date >= P.du && p.date <= P.au && /^\d{1,2}:\d{2}$/.test(p.heure); }) : [];
+    parties.forEach(function (p) {
+      var m0 = minutes(p.heure);
+      var cible = null;
+      blocs.forEach(function (b) {
+        if (!cible && b.type === "reserve" && b.date === p.date && Math.abs(minutes(b.debut) - m0) <= 15) cible = b;
+      });
+      if (!cible) { cible = { date: p.date, debut: p.heure, fin: hhmm(Math.min(m0 + 60, 24 * 60)) }; blocs.push(cible); }
+      cible.type = "tournoi";
+      cible.partie = p;
+    });
+
     grille.appendChild(el("div", "pg-coin"));
     for (var j = 0; j < 7; j++) {
       var d = plus(du, j);
@@ -120,29 +142,32 @@
       heures.appendChild(lab);
     }
     grille.appendChild(heures);
+    var NATURE = { annee: "Créneau à l'année", reserve: "Réservé", tournoi: "Tournoi" };
     for (var k = 0; k < 7; k++) {
       var jour = plus(du, k), cle = iso(jour);
       var col = el("div", "pg-col" + (jour.getDay() === 0 || jour.getDay() === 6 ? " pg-weekend" : ""));
-      P.creneaux.forEach(function (c) {
+      blocs.forEach(function (c) {
         if (c.date !== cle) return;
         var a = Math.max(minutes(c.debut), H0 * 60), b = Math.min(minutes(c.fin), H1 * 60);
         if (b <= a) return;
-        var nature = c.annee ? "Créneau à l'année" : "Réservé";
-        var bloc = el("div", "pg-bloc " + (c.annee ? "pg-annee" : "pg-reserve"), b - a >= 60 ? heureTexte(c.debut) : "");
+        var texte = "";
+        if (b - a >= 60) texte = c.type === "tournoi" ? heureTexte(c.debut) + " · " + (COURT[c.partie.serie] || "Tournoi") : heureTexte(c.debut);
+        var bloc = el("div", "pg-bloc pg-" + c.type, texte);
         bloc.style.top = "calc(var(--h) * " + ((a - H0 * 60) / 60) + ")";
         bloc.style.height = "calc(var(--h) * " + ((b - a) / 60) + " - 2px)";
-        bloc.title = heureTexte(c.debut) + " – " + heureTexte(c.fin) + " : " + nature;
+        var info = heureTexte(c.debut) + " – " + heureTexte(c.fin) + " : " + NATURE[c.type];
+        if (c.partie) info += ", " + c.partie.serie + " (" + c.partie.eq1 + " contre " + c.partie.eq2 + ")";
+        bloc.title = info;
         col.appendChild(bloc);
       });
       grille.appendChild(col);
     }
-    var au = date(P.au);
     document.getElementById("planning-periode").textContent = "Du samedi " + jourMois(du) + " au vendredi " + jourMois(au);
-    var m = new Date(P.maj);
-    if (!isNaN(m)) {
-      document.getElementById("planning-maj").textContent = "Créneaux relevés le " + JOURS[m.getDay()] + " " + jourMois(m) +
-        " à " + m.getHours() + " h" + (m.getMinutes() ? " " + ("0" + m.getMinutes()).slice(-2) : "") +
-        ". Un créneau libre ici a pu être réservé depuis : le planning en temps réel est sur Giltza.";
+    var mj = new Date(P.maj);
+    if (!isNaN(mj)) {
+      document.getElementById("planning-maj").textContent = "Planning relevé le " + JOURS[mj.getDay()] + " " + jourMois(mj) +
+        " à " + mj.getHours() + " h" + (mj.getMinutes() ? " " + ("0" + mj.getMinutes()).slice(-2) : "") +
+        ". Il peut bouger en cours de semaine : le planning en temps réel est sur Giltza.";
     }
     blocP.hidden = false;
   }
