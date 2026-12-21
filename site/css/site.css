@@ -102,7 +102,7 @@ a:hover { color: var(--vert); }
 .accroche { background: var(--vert); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .accroche-texte { padding: clamp(48px, 8vw, 104px) var(--marge); padding-left: max(var(--marge), calc((100vw - var(--largeur)) / 2)); display: flex; flex-direction: column; justify-content: center; gap: 24px; }
 .surtitre { font-size: 14px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--creme); }
-.accroche h1 { font-size: clamp(38px, 5vw, 62px); line-height: 1.05; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+.accroche h1 { font-size: clamp(32px, 3.8vw, 48px); line-height: 1.08; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
 .accroche p.chapo { font-size: clamp(17px, 1.5vw, 20px); color: var(--creme); max-width: 34em; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
 .accroche-image { display: grid; place-items: center; padding: clamp(32px, 5vw, 64px) var(--marge); padding-right: max(var(--marge), calc((100vw - var(--largeur)) / 2)); }
