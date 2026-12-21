@@ -65,7 +65,7 @@
   <div class="contenu">
     <div class="section-titre">
       <h2>Jouer au trinquet</h2>
-      <p>Pour une partie de temps en temps, réservez à l'heure. Pour jouer chaque semaine, prenez un créneau à l'année. Et pour une réception, demandez un devis.</p>
+      <p>Pour une partie de temps en temps, réservez à l'heure. Pour jouer chaque semaine, prenez un créneau à l'année et devenez socio. Et pour une réception, demandez un devis.</p>
     </div>
     <div class="offres">
       <article class="offre offre-heure">
@@ -80,19 +80,21 @@
       </article>
       <article class="offre offre-annee" id="adherer">
         <h3>Un créneau à l'année</h3>
-        <p class="prix">Pour les adhérents</p>
+        <p class="prix">Devenez socio</p>
         <ul>
           <li>Le même créneau chaque semaine, toute l'année</li>
+          <li>Des créneaux encore libres, entre midi et deux et le week-end</li>
+          <li>30&nbsp;% de remise sur tout&nbsp;: parties en plus, boutique, tournois</li>
           <li>Quatre joueurs minimum par créneau</li>
-          <li>Tarif réduit pour les parties en plus</li>
         </ul>
-        <a class="lien-fleche" href="#adhesion">Remplir la demande d'adhésion</a>
+        <p class="offre-note">Repérez une heure qui vous intéresse sur <a href="https://app.giltza.fr/planning/public?placeId=380" target="_blank" rel="noopener">le planning</a>, puis faites votre demande.</p>
+        <a class="lien-fleche" href="#adhesion">Demander un créneau à l'année</a>
       </article>
       <article class="offre offre-reception" id="reception">
         <h3>Une réception au trinquet</h3>
         <p class="prix">Sur devis</p>
         <ul>
-          <li>Réservé aux adhérents</li>
+          <li>Réservé aux socios et aux adhérents</li>
           <li>Devis établi selon vos besoins</li>
           <li>Date et horaires à convenir avec l'association</li>
         </ul>
@@ -206,9 +208,14 @@
 <section class="section adhesion" id="adhesion">
   <div class="contenu">
     <div class="adhesion-intro">
-      <h2>Demande d'adhésion</h2>
-      <p>Les adhésions sont établies chaque année, au cas par cas, selon le créneau et le nombre de joueurs. Remplissez ce formulaire&nbsp;: l'association vous recontacte pour en fixer les conditions.</p>
-      <p class="adhesion-note">Pour un créneau à l'année, il faut au moins quatre joueurs.</p>
+      <h2>Adhérer ou demander un créneau</h2>
+      <p>Deux façons de rejoindre le trinquet&nbsp;:</p>
+      <ul class="statuts">
+        <li><strong>Socio</strong>&nbsp;: vous avez votre créneau chaque semaine, toute l'année, et 30&nbsp;% de remise sur tout.</li>
+        <li><strong>Adhérent</strong>&nbsp;: vous payez la cotisation à l'association, sans créneau fixe, et vous avez des remises sur les réservations, les tournois et la boutique.</li>
+      </ul>
+      <p>Pour jouer de temps en temps sans adhérer, pas besoin de formulaire&nbsp;: réservez directement une heure sur le planning.</p>
+      <p class="adhesion-note">Pour un créneau à l'année, il faut au moins quatre joueurs. Remplissez ce formulaire&nbsp;: l'association vous recontacte pour fixer les conditions.</p>
     </div>
     <form class="formulaire" name="adhesion" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="champ-robot">
       <input type="hidden" name="form-name" value="adhesion">
@@ -221,8 +228,8 @@
       <fieldset class="champ large">
         <legend>Votre demande <span class="requis" aria-hidden="true">*</span></legend>
         <div class="choix">
-          <label><input type="radio" name="demande" value="Un créneau à l'année" required checked> Un créneau à l'année</label>
-          <label><input type="radio" name="demande" value="Adhérer sans créneau fixe"> Adhérer sans créneau fixe</label>
+          <label><input type="radio" name="demande" value="Un créneau à l'année (socio)" required checked> Un créneau à l'année (socio)</label>
+          <label><input type="radio" name="demande" value="Adhérer sans créneau (adhérent)"> Adhérer sans créneau (adhérent)</label>
         </div>
       </fieldset>
       <div class="champ"><label for="f-specialite">Spécialité</label>
@@ -243,7 +250,7 @@
           <option>1</option><option>2</option><option>3</option><option>4</option><option>5 ou plus</option>
         </select>
       </div>
-      <div class="champ large"><label for="f-horaires">Jours et horaires souhaités</label><input id="f-horaires" name="horaires" type="text" placeholder="Par exemple : le mardi soir, après 19 h"></div>
+      <div class="champ large"><label for="f-horaires">Jours et horaires souhaités</label><input id="f-horaires" name="horaires" type="text" placeholder="Par exemple : le mardi entre 12 h et 14 h"></div>
       <div class="champ large"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="4"></textarea></div>
       <label class="accord large"><input type="checkbox" name="licence" value="oui"><span>Je souhaite prendre une licence pour jouer en compétition.</span></label>
       <label class="accord large"><input type="checkbox" name="accord" value="oui" required><span>J'accepte que l'association Gure Etxea utilise ces informations pour traiter ma demande. <span class="requis" aria-hidden="true">*</span></span></label>

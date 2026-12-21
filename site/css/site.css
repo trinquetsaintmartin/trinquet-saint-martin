@@ -393,3 +393,10 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; l
 .offre-annee .lien-fleche { color: var(--marine); }
 .offre-reception .lien-fleche { color: var(--vert); }
 .offre .lien-fleche { font-size: 16px; }
+
+/* Statuts socio / adhérent */
+.statuts { list-style: none; display: grid; gap: 12px; }
+.statuts li { padding-left: 18px; border-left: 3px solid var(--vert); color: var(--encre-douce); }
+.statuts strong { color: var(--encre); }
+.offre-note { font-size: 15px; color: var(--encre); }
+.offre-note a { color: var(--marine); font-weight: 600; }
