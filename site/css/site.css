@@ -462,3 +462,6 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; l
   .actus { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-inline: calc(var(--marge) * -1); padding-inline: var(--marge); scroll-padding-inline: var(--marge); }
   .actu { scroll-snap-align: start; }
 }
+
+/* Boutons des offres alignés en bas des cartes */
+.offre .bouton { margin-top: auto; }
