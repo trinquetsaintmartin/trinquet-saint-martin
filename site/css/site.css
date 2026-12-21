@@ -404,3 +404,40 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; l
 /* Règle du bar sous les offres */
 .note-bar { margin: 24px 0 0; padding: 16px 20px; background: var(--sable); border-radius: 10px; color: var(--encre-douce); font-size: 15px; max-width: 860px; }
 .note-bar strong { color: var(--encre); }
+
+/* Planning de la semaine (relevé Giltza du vendredi midi) */
+.planning { margin-top: 48px; }
+.planning[hidden] { display: none; }
+.planning-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 16px; }
+.planning-tete .sous-titre { margin: 0; }
+.planning-periode { margin: 0; color: var(--encre-douce); }
+.planning-fenetre { display: block; text-decoration: none; color: inherit; border: 1px solid var(--sable); border-radius: 12px; background: #fff; overflow: hidden; transition: box-shadow .2s, border-color .2s; }
+.planning-fenetre:hover, .planning-fenetre:focus-visible { border-color: var(--marine); box-shadow: 0 6px 24px rgba(13, 67, 123, .12); }
+.planning-grille { --h: 30px; display: grid; grid-template-columns: 44px repeat(7, minmax(0, 1fr)); }
+.pg-coin, .pg-jour { height: 48px; border-bottom: 1px solid var(--sable); }
+.pg-jour { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; border-left: 1px solid var(--sable); }
+.pg-jour b { font-size: 13px; font-weight: 700; text-transform: capitalize; }
+.pg-jour span { font-size: 12px; color: var(--encre-douce); }
+.pg-jour.pg-weekend { background: var(--creme); }
+.pg-heures, .pg-col { position: relative; height: calc(var(--h) * 16); }
+.pg-heures span { position: absolute; right: 6px; font-size: 11px; color: var(--encre-douce); transform: translateY(-50%); }
+.pg-heures span:first-child { transform: none; }
+.pg-col { border-left: 1px solid var(--sable); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--h) - 1px), #f1ece4 calc(var(--h) - 1px), #f1ece4 var(--h)); }
+.pg-col.pg-weekend { background-color: #fcf9f5; }
+.pg-bloc { position: absolute; left: 3px; right: 3px; border-radius: 5px; font-size: 11px; font-weight: 600; line-height: 1.2; padding: 3px 5px; overflow: hidden; }
+.pg-annee, .pl-annee { background: var(--marine); color: #fff; }
+.pg-reserve, .pl-reserve { background: var(--ocean); color: var(--encre); }
+.planning-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 14px; }
+.planning-legende { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--encre-douce); }
+.planning-legende li { display: flex; align-items: center; gap: 8px; }
+.pl-pastille { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.pl-libre { background: #fff; border: 1px solid var(--mur); }
+.planning-pied .lien-fleche { color: var(--marine); }
+.planning-maj { margin: 8px 0 0; font-size: 13px; color: var(--encre-douce); }
+@media (max-width: 640px) {
+  .planning-grille { --h: 24px; grid-template-columns: 30px repeat(7, minmax(0, 1fr)); }
+  .pg-jour b { font-size: 11px; }
+  .pg-jour span { font-size: 11px; }
+  .pg-heures span { right: 3px; font-size: 10px; }
+  .pg-bloc { left: 1px; right: 1px; border-radius: 3px; padding: 0; font-size: 0; }
+}

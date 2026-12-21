@@ -95,4 +95,55 @@
       actus.appendChild(art);
     });
   }
+  /* ---------- Planning de la semaine (relevé Giltza) ---------- */
+  var P = window.PLANNING;
+  var blocP = document.getElementById("planning");
+  if (blocP && P && P.du && P.creneaux) {
+    var JOURS_COURTS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+    var H0 = 7, H1 = 23;
+    var grille = document.getElementById("planning-grille");
+    var du = date(P.du);
+    function minutes(hhmm) { var p = hhmm.split(":"); return +p[0] * 60 + +p[1]; }
+    function heureTexte(hhmm) { var p = hhmm.split(":"); return +p[0] + " h" + (p[1] !== "00" ? " " + p[1] : ""); }
+    grille.appendChild(el("div", "pg-coin"));
+    for (var j = 0; j < 7; j++) {
+      var d = plus(du, j);
+      var tete = el("div", "pg-jour" + (d.getDay() === 0 || d.getDay() === 6 ? " pg-weekend" : ""));
+      tete.appendChild(el("b", null, JOURS_COURTS[d.getDay()]));
+      tete.appendChild(el("span", null, d.getDate() + "/" + (d.getMonth() + 1)));
+      grille.appendChild(tete);
+    }
+    var heures = el("div", "pg-heures");
+    for (var h = H0; h < H1; h += 2) {
+      var lab = el("span", null, h + " h");
+      lab.style.top = "calc(var(--h) * " + (h - H0) + ")";
+      heures.appendChild(lab);
+    }
+    grille.appendChild(heures);
+    for (var k = 0; k < 7; k++) {
+      var jour = plus(du, k), cle = iso(jour);
+      var col = el("div", "pg-col" + (jour.getDay() === 0 || jour.getDay() === 6 ? " pg-weekend" : ""));
+      P.creneaux.forEach(function (c) {
+        if (c.date !== cle) return;
+        var a = Math.max(minutes(c.debut), H0 * 60), b = Math.min(minutes(c.fin), H1 * 60);
+        if (b <= a) return;
+        var nature = c.annee ? "Créneau à l'année" : "Réservé";
+        var bloc = el("div", "pg-bloc " + (c.annee ? "pg-annee" : "pg-reserve"), b - a >= 60 ? heureTexte(c.debut) : "");
+        bloc.style.top = "calc(var(--h) * " + ((a - H0 * 60) / 60) + ")";
+        bloc.style.height = "calc(var(--h) * " + ((b - a) / 60) + " - 2px)";
+        bloc.title = heureTexte(c.debut) + " – " + heureTexte(c.fin) + " : " + nature;
+        col.appendChild(bloc);
+      });
+      grille.appendChild(col);
+    }
+    var au = date(P.au);
+    document.getElementById("planning-periode").textContent = "Du samedi " + jourMois(du) + " au vendredi " + jourMois(au);
+    var m = new Date(P.maj);
+    if (!isNaN(m)) {
+      document.getElementById("planning-maj").textContent = "Créneaux relevés le " + JOURS[m.getDay()] + " " + jourMois(m) +
+        " à " + m.getHours() + " h" + (m.getMinutes() ? " " + ("0" + m.getMinutes()).slice(-2) : "") +
+        ". Un créneau libre ici a pu être réservé depuis : le planning en temps réel est sur Giltza.";
+    }
+    blocP.hidden = false;
+  }
 })();

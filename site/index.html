@@ -103,6 +103,24 @@
       </article>
     </div>
     <p class="note-bar"><strong>Le bar.</strong> Les prix sont les mêmes pour tout le monde. Les socios peuvent ouvrir le bar, les adhérents sur devis. Une réservation sans adhésion ne comprend pas l'ouverture du bar.</p>
+    <div class="planning" id="planning" hidden>
+      <div class="planning-tete">
+        <h3 class="sous-titre">Le planning de la semaine</h3>
+        <p id="planning-periode" class="planning-periode"></p>
+      </div>
+      <a class="planning-fenetre" href="https://app.giltza.fr/planning/public?placeId=380" target="_blank" rel="noopener" aria-label="Ouvrir le planning en temps réel sur Giltza">
+        <div id="planning-grille" class="planning-grille"></div>
+      </a>
+      <div class="planning-pied">
+        <ul class="planning-legende">
+          <li><span class="pl-pastille pl-annee"></span>Créneau à l'année</li>
+          <li><span class="pl-pastille pl-reserve"></span>Réservé</li>
+          <li><span class="pl-pastille pl-libre"></span>Libre</li>
+        </ul>
+        <a class="lien-fleche" href="https://app.giltza.fr/planning/public?placeId=380" target="_blank" rel="noopener">Voir le planning en temps réel</a>
+      </div>
+      <p id="planning-maj" class="planning-maj"></p>
+    </div>
     <h3 class="sous-titre">Votre première réservation</h3>
     <ol class="etapes">
       <li><h4>Choisissez un créneau</h4><p>Repérez une heure libre sur le planning Giltza.</p></li>
@@ -308,6 +326,7 @@
 
 <script src="data/parties.js"></script>
 <script src="data/actus.js"></script>
+<script src="data/planning.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
