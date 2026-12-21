@@ -370,3 +370,18 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 800; l
 .responsable strong { font-weight: 700; }
 .responsable-ecole { color: var(--creme); font-size: 17px; }
 .responsable-ecole strong { color: #fff; }
+
+/* Bureau de Gure Etxea */
+.bureau-titre { font-size: 13px !important; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--marine); margin-top: 4px; }
+.bureau { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px 18px; width: 100%; }
+.bureau li { display: flex; align-items: center; gap: 12px; }
+.avatar { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 800; letter-spacing: .02em; color: #fff; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(13, 67, 123, .18); overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-vert { background: var(--vert); }
+.avatar-rouge { background: var(--rouge-bouton); }
+.avatar-marine { background: var(--marine); }
+.avatar-vert-nuit { background: var(--vert-nuit); }
+.avatar-ocean { background: var(--ocean); color: var(--encre); }
+.membre { display: flex; flex-direction: column; line-height: 1.3; }
+.membre strong { font-size: 15px; font-weight: 700; }
+.membre span { font-size: 14px; color: var(--encre-douce); }
