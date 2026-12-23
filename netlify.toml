@@ -11,3 +11,35 @@
   for = "/data/*"
   [headers.values]
     Cache-Control = "public, max-age=300"
+
+# Anciennes adresses du site AssoConnect (www.trinquetsaintmartin.com avant décembre 2026)
+# La boutique, les adhésions et l'administration restent sur AssoConnect.
+[[redirects]]
+  from = "/collect/*"
+  to = "https://gure-etxea.assoconnect.com/collect/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/organization/*"
+  to = "https://gure-etxea.assoconnect.com/organization/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/website/*"
+  to = "https://gure-etxea.assoconnect.com/website/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/contacts/*"
+  to = "https://gure-etxea.assoconnect.com/contacts/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/user/*"
+  to = "https://gure-etxea.assoconnect.com/user/:splat"
+  status = 302
+
+[[redirects]]
+  from = "/page/*"
+  to = "/"
+  status = 301
