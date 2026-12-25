@@ -1,6 +1,6 @@
 window.TOURNOI = {
  "tournoi": "Tournoi de baline 2026",
- "maj": "2026-12-20T23:00",
+ "maj": "2026-12-25T12:09",
  "parties": [
   {
    "date": "2026-09-19",
@@ -80,7 +80,7 @@ window.TOURNOI = {
    "serie": "Série 3",
    "poule": "N",
    "eq1": "C. Listre / A. Maya",
-   "eq2": "J. Amestoy / J. Amestoy"
+   "eq2": "J. Amestoy / E. Azarete"
   },
   {
    "date": "2026-09-27",
@@ -160,7 +160,7 @@ window.TOURNOI = {
    "serie": "Série 3",
    "poule": "N",
    "eq1": "P. Lataillade / S. Dutey",
-   "eq2": "J. Amestoy / J. Amestoy"
+   "eq2": "J. Amestoy / E. Azarete"
   },
   {
    "date": "2026-10-08",
@@ -360,7 +360,7 @@ window.TOURNOI = {
    "serie": "Série 3",
    "poule": "N",
    "eq1": "D. Manuel / L. Diaz",
-   "eq2": "J. Amestoy / J. Amestoy"
+   "eq2": "J. Amestoy / E. Azarete"
   },
   {
    "date": "2026-10-18",
@@ -1149,7 +1149,7 @@ window.TOURNOI = {
    "phase": "Phase finale",
    "serie": "Série 3",
    "poule": "N",
-   "eq1": "J. Amestoy / J. Amestoy",
+   "eq1": "J. Amestoy / E. Azarete",
    "eq2": "H. Garcia / O. Coussan"
   },
   {
@@ -1423,6 +1423,16 @@ window.TOURNOI = {
    "eq2": "S. Darribat / O. Darribat"
   },
   {
+   "date": "2026-12-26",
+   "heure": "14:00",
+   "semaine": "F7",
+   "phase": "Phase finale",
+   "serie": "Série 3",
+   "poule": "N/P",
+   "eq1": "J. Amestoy / E. Azarete",
+   "eq2": "B. Gonzalez / E. Larrenduche"
+  },
+  {
    "date": "2026-12-29",
    "heure": "12:30",
    "semaine": "F7",
@@ -1431,6 +1441,76 @@ window.TOURNOI = {
    "poule": "G/F",
    "eq1": "B. Goicoechea / S. Halzuet",
    "eq2": "J. Azarete / J. Ara"
+  },
+  {
+   "date": "2026-12-29",
+   "heure": "17:00",
+   "semaine": "F7",
+   "phase": "Phase finale",
+   "serie": "Série 2",
+   "poule": "J/M",
+   "eq1": "S. Halsouet / A. Larralde",
+   "eq2": "A. Bonneau / F. Arcivaux"
+  },
+  {
+   "date": "2026-12-30",
+   "heure": "21:30",
+   "semaine": "F7",
+   "phase": "Phase finale",
+   "serie": "Série 1",
+   "poule": "E/F",
+   "eq1": "L. Paul / S. Etcheberry",
+   "eq2": "Y. Liccioni / L. Babaquy"
+  },
+  {
+   "date": "2027-01-02",
+   "heure": "14:00",
+   "semaine": "",
+   "phase": "Phase finale",
+   "serie": "Hors série",
+   "poule": "A/B",
+   "eq1": "P. Fourre / A. Pétrissans",
+   "eq2": "F. Carricaburu / I. Derive"
+  },
+  {
+   "date": "2027-01-03",
+   "heure": "15:00",
+   "semaine": "",
+   "phase": "Phase finale",
+   "serie": "Série 2",
+   "poule": "L/K",
+   "eq1": "J. Lorda / C. Remi",
+   "eq2": "J. Paulsen / X. Ibarboure"
+  },
+  {
+   "date": "2027-01-03",
+   "heure": "16:00",
+   "semaine": "",
+   "phase": "Phase finale",
+   "serie": "Série 2",
+   "poule": "M/J",
+   "eq1": "B. Etchecaharreta / S. Sanchez",
+   "eq2": "O. Lefebvre / B. Etchemaite"
+  },
+  {
+   "date": "2027-01-05",
+   "heure": "17:00",
+   "semaine": "",
+   "phase": "Phase finale",
+   "serie": "Hors série",
+   "poule": "C/A",
+   "eq1": "A. Castera / P. Exposito",
+   "eq2": "P. Séré / Y. Laffitte"
+  },
+  {
+   "date": "2027-01-16",
+   "heure": "18:30",
+   "semaine": "",
+   "phase": "Phase finale",
+   "serie": "Hors série",
+   "poule": "B",
+   "eq1": "J. Rodriguez / L. Crespy",
+   "eq2": "E. Larretche / U. Sagarzazu"
   }
  ]
 };
