@@ -1,6 +1,6 @@
 window.TOURNOI = {
  "tournoi": "Tournoi de baline 2026",
- "maj": "2026-12-25T12:09",
+ "maj": "2026-12-26T11:29",
  "parties": [
   {
    "date": "2026-09-19",
@@ -1454,6 +1454,16 @@ window.TOURNOI = {
   },
   {
    "date": "2026-12-30",
+   "heure": "16:00",
+   "semaine": "F7",
+   "phase": "Phase finale",
+   "serie": "Hors série",
+   "poule": "C/B",
+   "eq1": "O. Darribat / O. Darribat",
+   "eq2": "G. Housset / R. Debibie"
+  },
+  {
+   "date": "2026-12-30",
    "heure": "21:30",
    "semaine": "F7",
    "phase": "Phase finale",
@@ -1461,6 +1471,16 @@ window.TOURNOI = {
    "poule": "E/F",
    "eq1": "L. Paul / S. Etcheberry",
    "eq2": "Y. Liccioni / L. Babaquy"
+  },
+  {
+   "date": "2026-12-31",
+   "heure": "10:00",
+   "semaine": "F7",
+   "phase": "Phase finale",
+   "serie": "Série 2",
+   "poule": "J",
+   "eq1": "G. Coulomme / A. Tartas",
+   "eq2": "A. Vidal / P. Oronoz"
   },
   {
    "date": "2027-01-02",

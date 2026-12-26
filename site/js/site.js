@@ -24,7 +24,7 @@
     var aujourdhui = new Date();
     var premier = samediDe(date(T.parties[0].date));
     var dernier = samediDe(date(T.parties[T.parties.length - 1].date));
-    var semaine = (window.PLANNING && window.PLANNING.du) ? date(window.PLANNING.du) : samediDe(aujourdhui);
+    var semaine = samediDe(aujourdhui);
     if (semaine < premier) semaine = premier;
     if (semaine > dernier) semaine = dernier;
     var serie = "";
